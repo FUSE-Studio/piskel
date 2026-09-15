@@ -18,8 +18,9 @@
 # docs/adding-satellite-apps.md in the my repo. Override with:
 #   LOCAL_ORIGIN=http://localhost:8080 make local
 #
-# Requires Node 16 (see .nvmrc) — the legacy Grunt/uglify toolchain breaks on
-# modern Node. Run `nvm use` before `make *`.
+# Requires Node 24 (see .nvmrc). Run `nvm use` before `make *`. Node 26 is not
+# yet supported: grunt-contrib-uglify 2.x pulls in browserify-zlib, which needs
+# the `_stream_transform` module Node 26 removed (fix: grunt-contrib-uglify 5.x).
 
 PREFIX       = pixelart
 AWS_REGION   = us-east-2

@@ -9,9 +9,6 @@ module.exports = function(config) {
   piskelScripts.push('test/js/testutils/**/*.js');
   piskelScripts.push('test/js/**/*.js');
 
-  // Polyfill for Object.assign (missing in PhantomJS)
-  piskelScripts.push('./node_modules/phantomjs-polyfill-object-assign/object-assign-polyfill.js');
-
   config.set({
 
     // base path that will be used to resolve all patterns (eg. files, exclude)
@@ -21,6 +18,16 @@ module.exports = function(config) {
     // frameworks to use
     // available frameworks: https://npmjs.org/browse/keyword/karma-adapter
     frameworks: ['jasmine'],
+
+
+    // Declared explicitly. Left implicit, Karma auto-loads every karma-* package
+    // it finds in node_modules, so a single plugin that fails to load aborts the
+    // whole run - which is how the dead PhantomJS launcher used to break `grunt
+    // unit-test` long after it stopped being used.
+    plugins: [
+      require('karma-jasmine'),
+      require('karma-chrome-launcher')
+    ],
 
 
     // list of files / patterns to load in the browser
@@ -64,7 +71,17 @@ module.exports = function(config) {
 
     // start these browsers
     // available browser launchers: https://npmjs.org/browse/keyword/karma-launcher
-    browsers: ['PhantomJS'],
+    // Headless Chrome is auto-detected on the usual install paths; set CHROME_BIN
+    // to point at another Chromium-based binary (Brave, Edge, Chromium, ...).
+    browsers: [process.env.CI ? 'ChromeHeadlessNoSandbox' : 'ChromeHeadless'],
+
+    // Sandboxing is unavailable in most CI containers.
+    customLaunchers: {
+      ChromeHeadlessNoSandbox: {
+        base: 'ChromeHeadless',
+        flags: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
+      }
+    },
 
 
     // Continuous Integration mode
