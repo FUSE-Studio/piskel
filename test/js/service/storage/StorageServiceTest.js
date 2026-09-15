@@ -12,9 +12,6 @@ describe("Storage Service test suite", function() {
     pskl.app.fileDownloadStorageService = {
       save : function () {}
     };
-    pskl.app.localStorageService = {
-      save : function () {}
-    };
     pskl.app.shortcutService = {
       registerShortcut : function () {}
     };
@@ -67,14 +64,6 @@ describe("Storage Service test suite", function() {
   });
   it("calls FileDownloadStorage#save in saveToFileDownload - error case", function(done) {
     checkSubServiceFailedSave(pskl.app.fileDownloadStorageService, 'saveToFileDownload', done);
-  });
-
-  // LocalStorage
-  it("calls LocalStorage#save in saveToLocalStorage", function(done) {
-    checkSubServiceSuccessfulSave(pskl.app.localStorageService, 'saveToLocalStorage', done);
-  });
-  it("calls LocalStorage#save in saveToLocalStorage - error case", function(done) {
-    checkSubServiceFailedSave(pskl.app.localStorageService, 'saveToLocalStorage', done);
   });
 
   it("updates saving status properly", function(done) {

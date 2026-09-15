@@ -5,7 +5,6 @@
     DESKTOP : 'save-desktop-partial',
     GALLERY : 'save-gallery-partial',
     GALLERY_UNAVAILABLE : 'save-gallery-unavailable-partial',
-    LOCALSTORAGE : 'save-localstorage-partial',
     FILEDOWNLOAD : 'save-file-download-partial'
   };
 
@@ -28,13 +27,11 @@
     this.isPublicCheckbox = document.querySelector('input[name=save-public-checkbox]');
     this.updateDescriptorInputs_();
 
-    this.saveLocalStorageButton = document.querySelector('#save-localstorage-button');
     this.saveGalleryButton = document.querySelector('#save-gallery-button');
     this.saveDesktopButton = document.querySelector('#save-desktop-button');
     this.saveDesktopAsNewButton = document.querySelector('#save-desktop-as-new-button');
     this.saveFileDownloadButton = document.querySelector('#save-file-download-button');
 
-    this.safeAddEventListener_(this.saveLocalStorageButton, 'click', this.saveToIndexedDb_);
     this.safeAddEventListener_(this.saveGalleryButton, 'click', this.saveToGallery_);
     this.safeAddEventListener_(this.saveDesktopButton, 'click', this.saveToDesktop_);
     this.safeAddEventListener_(this.saveDesktopAsNewButton, 'click', this.saveToDesktopAsNew_);
@@ -68,14 +65,14 @@
 
   ns.SaveController.prototype.getPartials_ = function () {
     if (pskl.utils.Environment.detectNodeWebkit()) {
-      return [PARTIALS.DESKTOP, PARTIALS.LOCALSTORAGE, PARTIALS.GALLERY_UNAVAILABLE];
+      return [PARTIALS.DESKTOP, PARTIALS.GALLERY_UNAVAILABLE];
     }
 
     if (pskl.app.isLoggedIn()) {
-      return [PARTIALS.GALLERY, PARTIALS.LOCALSTORAGE, PARTIALS.FILEDOWNLOAD];
+      return [PARTIALS.GALLERY, PARTIALS.FILEDOWNLOAD];
     }
 
-    return [PARTIALS.FILEDOWNLOAD, PARTIALS.LOCALSTORAGE, PARTIALS.GALLERY_UNAVAILABLE];
+    return [PARTIALS.FILEDOWNLOAD, PARTIALS.GALLERY_UNAVAILABLE];
   };
 
   ns.SaveController.prototype.updateDescriptorInputs_ = function (evt) {
@@ -99,7 +96,7 @@
     if (pskl.app.isLoggedIn()) {
       this.saveToGallery_();
     } else {
-      this.saveToIndexedDb_();
+      this.saveToFileDownload_();
     }
   };
 
@@ -109,10 +106,6 @@
 
   ns.SaveController.prototype.saveToGallery_ = function () {
     this.saveTo_('saveToGallery', false);
-  };
-
-  ns.SaveController.prototype.saveToIndexedDb_ = function () {
-    this.saveTo_('saveToIndexedDb', false);
   };
 
   ns.SaveController.prototype.saveToDesktop_ = function () {
@@ -148,7 +141,6 @@
   };
 
   ns.SaveController.prototype.disableSaveButtons_ = function () {
-    this.setDisabled_(this.saveLocalStorageButton, true);
     this.setDisabled_(this.saveGalleryButton, true);
     this.setDisabled_(this.saveDesktopButton, true);
     this.setDisabled_(this.saveDesktopAsNewButton, true);
@@ -156,7 +148,6 @@
   };
 
   ns.SaveController.prototype.enableSaveButtons_ = function () {
-    this.setDisabled_(this.saveLocalStorageButton, false);
     this.setDisabled_(this.saveGalleryButton, false);
     this.setDisabled_(this.saveDesktopButton, false);
     this.setDisabled_(this.saveDesktopAsNewButton, false);

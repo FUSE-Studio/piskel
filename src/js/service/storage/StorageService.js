@@ -27,15 +27,6 @@
     return this.delegateSave_(pskl.app.galleryStorageService, piskel);
   };
 
-  // @deprecated, use saveToIndexedDb unless indexedDb is not available.
-  ns.StorageService.prototype.saveToLocalStorage = function (piskel) {
-    return this.delegateSave_(pskl.app.localStorageService, piskel);
-  };
-
-  ns.StorageService.prototype.saveToIndexedDb = function (piskel) {
-    return this.delegateSave_(pskl.app.indexedDbStorageService, piskel);
-  };
-
   ns.StorageService.prototype.saveToFileDownload = function (piskel) {
     return this.delegateSave_(pskl.app.fileDownloadStorageService, piskel);
   };
@@ -67,12 +58,12 @@
     } else if (pskl.utils.Environment.detectNodeWebkit()) {
       this.saveToDesktop(this.piskelController.getPiskel());
     } else {
-      // saveToLocalStorage might display a native confirm dialog
-      // on Firefox, the native 'save' window will then be displayed
+      // saveToFileDownload triggers a browser download, on Firefox the native
+      // 'save' window will then be displayed
       // wrap in timeout in order to start saving only after event.preventDefault
       // has been done
       window.setTimeout(function () {
-        this.saveToIndexedDb(this.piskelController.getPiskel());
+        this.saveToFileDownload(this.piskelController.getPiskel());
       }.bind(this), 0);
     }
   };
