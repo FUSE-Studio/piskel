@@ -29,16 +29,14 @@
     this.columnsInput = document.querySelector('#png-export-columns');
 
     var downloadButton = document.querySelector('.png-download-button');
-    var downloadPixiButton = document.querySelector('.png-pixi-download-button');
-    var dataUriButton = document.querySelector('.datauri-open-button');
+    var selectedFrameDownloadButton = document.querySelector('.selected-frame-download-button');
 
     this.initLayoutSection_();
     this.updateDimensionLabel_();
 
     this.addEventListener(this.columnsInput, 'input', this.onColumnsInput_);
     this.addEventListener(downloadButton, 'click', this.onDownloadClick_);
-    this.addEventListener(downloadPixiButton, 'click', this.onPixiDownloadClick_);
-    this.addEventListener(dataUriButton, 'click', this.onDataUriClick_);
+    this.addEventListener(selectedFrameDownloadButton, 'click', this.onDownloadSelectedFrameClick_);
     $.subscribe(Events.EXPORT_SCALE_CHANGED, this.onScaleChanged_);
   };
 
@@ -160,61 +158,19 @@
     });
   };
 
-  ns.PngExportController.prototype.onPixiDownloadClick_ = function () {
-    var zip = new window.JSZip();
-
-    // Create PNG export.
-    var canvas = this.createPngSpritesheet_();
+  ns.PngExportController.prototype.onDownloadSelectedFrameClick_ = function (evt) {
+    var frameIndex = this.piskelController.getCurrentFrameIndex();
     var name = this.piskelController.getPiskel().getDescriptor().name;
+    var fileName = name + '-' + (frameIndex + 1) + '.png';
+    var canvas = this.piskelController.renderFrameAt(frameIndex, true);
 
-    zip.file(name + '.png', pskl.utils.CanvasUtils.getBase64FromCanvas(canvas) + '\n', {base64: true});
-
-    var width = canvas.width / this.getColumns_();
-    var height = canvas.height / this.getRows_();
-
-    var numFrames = this.piskelController.getFrameCount();
-    var frames = {};
-    for (var i = 0; i < numFrames; i++) {
-      var column = i % this.getColumns_();
-      var row = (i - column) / this.getColumns_();
-      var frame = {
-        'frame': {'x': width * column,'y': height * row,'w': width,'h': height},
-        'rotated': false,
-        'trimmed': false,
-        'spriteSourceSize': {'x': 0,'y': 0,'w': width,'h': height},
-        'sourceSize': {'w': width,'h': height}
-      };
-      frames[name + i + '.png'] = frame;
+    var zoom = this.exportController.getExportZoom();
+    if (zoom !== 1) {
+      canvas = pskl.utils.ImageResizer.resize(canvas, canvas.width * zoom, canvas.height * zoom, false);
     }
 
-    var json = {
-      'frames': frames,
-      'meta': {
-        'app': 'https://github.com/piskelapp/piskel/',
-        'version': '1.0',
-        'image': name + '.png',
-        'format': 'RGBA8888',
-        'size': {'w': canvas.width,'h': canvas.height}
-      }
-    };
-    zip.file(name + '.json', JSON.stringify(json));
-
-    var blob = zip.generate({
-      type : 'blob'
+    pskl.utils.BlobUtils.canvasToBlob(canvas, function(blob) {
+      pskl.utils.FileUtils.downloadAsFile(blob, fileName);
     });
-
-    pskl.utils.FileUtils.downloadAsFile(blob, name + '.zip');
-  };
-
-  ns.PngExportController.prototype.onDataUriClick_ = function (evt) {
-    var popup = window.open('about:blank');
-    var dataUri = this.createPngSpritesheet_().toDataURL('image/png');
-    window.setTimeout(function () {
-      var html = pskl.utils.Template.getAndReplace('data-uri-export-partial', {
-        src: dataUri
-      });
-      popup.document.title = dataUri;
-      popup.document.body.innerHTML = html;
-    }.bind(this), 500);
   };
 })();

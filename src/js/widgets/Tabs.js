@@ -16,6 +16,10 @@
     pskl.utils.Event.addEventListener(this.tabListEl, 'click', this.onTabsClicked_, this);
 
     var tab = pskl.UserSettings.get(this.settingsName);
+    if (!this.tabs[tab]) {
+      // The persisted tab is not available anymore, fallback on the first one.
+      tab = Object.keys(this.tabs)[0];
+    }
     if (tab) {
       this.selectTab(tab);
     }

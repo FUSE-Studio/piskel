@@ -1,46 +1,9 @@
 /*******************************/
 /* Gif/Png Export Setting panel*/
 /*******************************/
-.gif-download-button,
-.gif-render-button {
+.gif-download-button {
   margin-top : 10px;
   margin-right : 10px;
-}
-
-.gif-export-preview,
-.png-export-preview {
-  position:relative;
-  margin-top:10px;
-  max-height:32px;
-}
-
-.gif-export-preview {
-  max-width:32px;
-}
-
-.png-export-preview img {
-  max-height:32px;
-  float: left;
-}
-
-.png-export-preview .light-picker-background {
-  max-width:240px;
-}
-
-.gif-upload-status {
-  width: 180px;
-  margin-left: 5px;
-  margin-top: 10px;
-}
-
-.gif-upload,
-.png-export-preview {
-  overflow: hidden;
-}
-
-.gif-upload-status,
-.gif-export-preview {
-  float : left;
 }
 
 .gif-export-warning {
@@ -62,20 +25,6 @@
 
 .gif-export-warning-message {
   font-weight: normal;
-}
-
-.preview-upload-ongoing:before{
-  content: "Upload in progress...";
-  position: absolute;
-  display: block;
-  height: 100%;
-  width: 100%;
-  text-align: center;
-  padding-top: 45%;
-  box-sizing:border-box;
-  -moz-box-sizing:border-box;
-  background: rgba(0,0,0,0.5);
-  color: white;
 }
 
 .export-scale {
@@ -151,8 +100,7 @@
   width: 50px;
 }
 
-.png-export-dimension-info,
-.png-export-datauri-info {
+.png-export-dimension-info {
   margin-left: 5px;
 }
 
