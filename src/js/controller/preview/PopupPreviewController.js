@@ -11,7 +11,7 @@
   };
 
   ns.PopupPreviewController.prototype.init = function () {
-    pskl.utils.Event.addEventListener(window, 'unload', this.onMainWindowUnload_, this);
+    pskl.utils.Event.addEventListener(window, 'pagehide', this.onMainWindowUnload_, this);
   };
 
   ns.PopupPreviewController.prototype.isOpen = function () {
@@ -31,7 +31,7 @@
     this.popup.document.title = POPUP_TITLE;
     this.popup.document.body.innerHTML = pskl.utils.Template.get('popup-preview-partial');
     pskl.utils.Event.addEventListener(this.popup, 'resize', this.onWindowResize_, this);
-    pskl.utils.Event.addEventListener(this.popup, 'unload', this.onPopupClosed_, this);
+    pskl.utils.Event.addEventListener(this.popup, 'pagehide', this.onPopupClosed_, this);
     var container = this.popup.document.querySelector('.preview-container');
     this.renderer = new pskl.rendering.frame.BackgroundImageFrameRenderer($(container));
     this.updateZoom_();

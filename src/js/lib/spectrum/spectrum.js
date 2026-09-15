@@ -1033,8 +1033,9 @@
     $.spectrum.palettes = { };
 
     $.fn.spectrum.processNativeColorInputs = function () {
-        var colorInput = $("<input type='color' value='!' />")[0];
-        var supportsColor = colorInput.type === "color" && colorInput.value != "!";
+        var colorInput = document.createElement("input");
+        colorInput.setAttribute("type", "color");
+        var supportsColor = colorInput.type === "color";
 
         if (!supportsColor) {
             $("input[type=color]").spectrum({
