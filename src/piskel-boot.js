@@ -30,8 +30,20 @@
     }
   };
 
+  /**
+   * See @Gruntfile.js => after build, @@cdnBase is replaced by the absolute
+   * satellite-CDN base URL (e.g. "https://satellite.fusestudio.net/pixelart/").
+   * Empty for local/dev builds, where assets sit next to index.html.
+   */
+  var cdnBase = '@@cdnBase';
+  if (cdnBase.indexOf('@@') === 0) {
+    cdnBase = '';
+  }
+
   var prefixPath = function (path) {
-    if (window.pskl && window.pskl.appEngineToken_) {
+    if (cdnBase) {
+      return cdnBase + path;
+    } else if (window.pskl && window.pskl.appEngineToken_) {
       return '../' + path;
     } else {
       return path;

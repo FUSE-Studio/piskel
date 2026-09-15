@@ -14,6 +14,15 @@ module.exports = function(grunt) {
   var version = '-' + dateFormat(new Date(), "yyyy-mm-dd-hh-MM");
   var releaseVersion = require('./package.json').version;
 
+  // Absolute base URL the built assets are served from (the satellite CDN),
+  // e.g. "https://satellite.fusestudio.net/pixelart/". Baked into index.html
+  // (see @@cdnBase in piskel-boot.js and templates/header.html) so the page can
+  // be served from a different origin (the Laravel shell, behind login) than
+  // its hashed assets. Empty for local/dev builds, where assets sit next to
+  // index.html and relative paths resolve fine. Pass via `grunt --cdn-base=...`
+  // or the PISKEL_CDN_BASE env var (see Makefile fuse-dev/fuse-prod targets).
+  var cdnBase = grunt.option('cdn-base') || process.env.PISKEL_CDN_BASE || '';
+
   /**
    * Helper to prefix all strings in provided array with the provided path
    */
@@ -163,7 +172,8 @@ module.exports = function(grunt) {
         options : {
           globals : {
             'version' : version,
-            'releaseVersion' : releaseVersion
+            'releaseVersion' : releaseVersion,
+            'cdnBase' : cdnBase
           }
         }
       }
