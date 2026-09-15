@@ -2,8 +2,6 @@
   var ns = $.namespace('pskl.utils');
   var ua = navigator.userAgent;
 
-  var hasChrome =
-
   ns.UserAgent = {
     isIE : /MSIE/i.test(ua),
     isIE11 : /trident/i.test(ua),
