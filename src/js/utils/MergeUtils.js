@@ -18,7 +18,7 @@
      */
     merge : function (piskel, importedPiskel, options) {
       var isImportedPiskelBigger =
-          importedPiskel.getWidth() > piskel.getWidth() ||
+        importedPiskel.getWidth() > piskel.getWidth() ||
           importedPiskel.getHeight() > piskel.getHeight();
 
       // First make sure both the piskel and the imported piskel use the target dimensions.

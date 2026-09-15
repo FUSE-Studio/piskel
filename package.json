@@ -27,8 +27,11 @@
     "release": "grunt && node ./bin/copy-to-piskel-website"
   },
   "devDependencies": {
+    "@stylistic/eslint-plugin": "^5.10.0",
     "dateformat": "2.0.0",
+    "eslint": "^10.10.0",
     "fs-extra": "3.0.1",
+    "globals": "^17.12.0",
     "grunt": "1.6.1",
     "grunt-casperjs": "^2.2.1",
     "grunt-contrib-clean": "1.1.0",
@@ -37,7 +40,7 @@
     "grunt-contrib-copy": "1.0.0",
     "grunt-contrib-uglify": "2.3.0",
     "grunt-contrib-watch": "1.0.0",
-    "grunt-eslint": "^19.0.0",
+    "grunt-eslint": "^27.0.0",
     "grunt-include-replace": "4.0.1",
     "grunt-karma": "1.0.0",
     "grunt-leading-indent": "0.2.0",
