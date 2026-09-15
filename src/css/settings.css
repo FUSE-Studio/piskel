@@ -94,3 +94,39 @@
 [name*=checkbox] {
   vertical-align: middle;
 }
+
+/************************************************************************************************/
+/* Accordion (collapsible settings section)                                                     */
+/************************************************************************************************/
+
+.settings-accordion > summary {
+  cursor: pointer;
+  list-style: none;
+  outline: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.settings-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-accordion > summary:before {
+  content: "\25B8";
+  display: inline-block;
+  width: 12px;
+  margin-right: 2px;
+  -webkit-transition: transform 100ms ease-out;
+  transition: transform 100ms ease-out;
+}
+
+.settings-accordion[open] > summary:before {
+  -webkit-transform: rotate(90deg);
+  transform: rotate(90deg);
+}
+
+.settings-accordion .settings-accordion-subtitle {
+  margin-top: 15px;
+}

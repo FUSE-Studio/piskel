@@ -1,15 +1,6 @@
 <script type="text/template" id="templates/settings/import.html">
   <div class="settings-section settings-section-import">
     <div class="settings-title">
-      Load from Browser
-    </div>
-    <div class="settings-item">
-      <span>Load a <span class="import-highlight">local piskel</span> saved in this Browser</span>
-      <div class="import-section">
-        <button type="button" class="button  button-primary browse-local-button">Browse local saves</button>
-      </div>
-    </div>
-    <div class="settings-title">
       Load .piskel file
     </div>
     <div class="settings-item">
@@ -35,14 +26,19 @@
           value="file" accept="image/*"/>
       </div>
     </div>
-    <div class="settings-title">
-      Recover recent sessions
-    </div>
-    <div class="settings-item">
-      Browse backups of previous sessions.
-      <div style="margin-top:10px;">
-        <button type="button" class="button button-primary browse-backups-button">Browse backups</button>
+    <details class="settings-accordion">
+      <summary class="settings-accordion-title">
+        Advanced
+      </summary>
+      <div class="settings-title settings-accordion-subtitle">
+        Recover recent sessions
       </div>
-    </div>
+      <div class="settings-item">
+        Browse backups of previous sessions.
+        <div style="margin-top:10px;">
+          <button type="button" class="button button-primary browse-backups-button">Browse backups</button>
+        </div>
+      </div>
+    </details>
   </div>
 </script>
