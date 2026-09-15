@@ -117,12 +117,6 @@
       this.canvasBackgroundController = new pskl.controller.CanvasBackgroundController();
       this.canvasBackgroundController.init();
 
-      this.indexedDbStorageService = new pskl.service.storage.IndexedDbStorageService(this.piskelController);
-      this.indexedDbStorageService.init();
-
-      this.localStorageService = new pskl.service.storage.LocalStorageService(this.piskelController);
-      this.localStorageService.init();
-
       this.fileDownloadStorageService = new pskl.service.storage.FileDownloadStorageService(this.piskelController);
       this.fileDownloadStorageService.init();
 
@@ -137,9 +131,6 @@
 
       this.importService = new pskl.service.ImportService(this.piskelController);
       this.importService.init();
-
-      this.imageUploadService = new pskl.service.ImageUploadService();
-      this.imageUploadService.init();
 
       this.savedStatusService = new pskl.service.SavedStatusService(
         this.piskelController,
